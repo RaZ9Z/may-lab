@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המעבדה של מאי</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5e4a66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="המעבדה">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="המעבדה של מאי">
+<meta property="og:description" content="כל סרטון מתחיל בהשראה">
+<meta property="og:image" content="https://raz9z.github.io/may-lab/thumb.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<script>try{var k=localStorage.getItem("may-lab-skin");if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful but tidy: a creator's idea lab, not a dashboard
+   IDEA a lab notebook of saved reels: each one a specimen card with a status tag
+   PICTURE the working app itself: status tiles, her own category tiles, video cards
+   COLOUR sunset from their photo: dusk plum, peach, dark sand; five other skins. TYPE Rubik
+   LAYOUT single phone column up to 640px, sticky header, one big add button */
+/* fallback for browsers without light-dark() (iOS < 17.5): light values only */
+:root{color-scheme:light dark;--brand:#5e4a66;--onbrand:#fff;--bg:#fbf5f1;--card:#fff;--ink:#2b1c19;--mute:#6f5a5e;--line:#efe0da;--red:#b8475a;--redbg:#fbe6e8;--sun:#f6c08f;--onsun:#2b1c19;--hl:#fdebd8;--focus:#5e4a66;
+ --idea:#9a5b00;--ideabg:#fff1d6;--work:#2459a6;--workbg:#e5eefb;--done:#2f7a45;--donebg:#e5f4ea}
+:root[data-skin=coral]{--brand:#c42d55;--onbrand:#fff;--bg:#fff7f5;--card:#fff;--ink:#29161c;--mute:#7a5a63;--line:#f2dde2;--red:#c42d55;--redbg:#fde6ec;--sun:#0f7c7c;--onsun:#fff;--hl:#e2f4f3;--focus:#0f7c7c}
+:root[data-skin=lemon]{--brand:#f6c623;--onbrand:#1d1d1b;--bg:#fff;--card:#fbfaf5;--ink:#1d1d1b;--mute:#6b6858;--line:#ebe8db;--red:#b4410f;--redbg:#fdeee2;--sun:#1d1d1b;--onsun:#f6c623;--hl:#fff7d1;--focus:#1d1d1b}
+:root[data-skin=news]{--brand:#121212;--onbrand:#fff;--bg:#f7f5f0;--card:#fff;--ink:#121212;--mute:#5f5f5f;--line:#e3e0d8;--red:#c8102e;--redbg:#fbe9ec;--sun:#c8102e;--onsun:#fff;--hl:#f3efe4;--focus:#c8102e}
+:root[data-skin=retro]{--brand:#d4181f;--onbrand:#fff;--bg:#fdf1ec;--card:#fff;--ink:#1c1b17;--mute:#7a5f5a;--line:#f3d9d0;--red:#d4181f;--redbg:#fde3e3;--sun:#0079b3;--onsun:#fff;--hl:#e3f4fc;--focus:#0079b3}
+:root[data-skin=olive]{--brand:#4d6b2f;--onbrand:#fff;--bg:#f6f3ea;--card:#fffdf7;--ink:#22281c;--mute:#646b55;--line:#e4e0cf;--red:#b5541c;--redbg:#f8e8dc;--sun:#e0a526;--onsun:#22281c;--hl:#faf0d4;--focus:#e0a526}
+@supports (color:light-dark(#000,#fff)){
+/* default 'sunset' palette sampled from the photo: dusk plum sky, peach horizon, dark sand */
+:root{color-scheme:light dark;--brand:#5e4a66;--onbrand:#fff;--bg:light-dark(#fbf5f1,#1d1618);--card:light-dark(#fff,#2a2023);--ink:light-dark(#2b1c19,#f6ebe6);--mute:light-dark(#6f5a5e,#c4adb0);--line:light-dark(#efe0da,#40322f);--red:light-dark(#b8475a,#ff8fa3);--redbg:light-dark(#fbe6e8,#3d1d24);--sun:#f6c08f;--onsun:#2b1c19;--hl:light-dark(#fdebd8,#3a2a1e);--focus:light-dark(#5e4a66,#f6c08f);
+ --idea:light-dark(#9a5b00,#ffc266);--ideabg:light-dark(#fff1d6,#3a2a12);--work:light-dark(#2459a6,#8ab6f5);--workbg:light-dark(#e5eefb,#1b2a3d);--done:light-dark(#2f7a45,#84d29b);--donebg:light-dark(#e5f4ea,#1b3324)}
+:root[data-skin=coral]{--brand:#c42d55;--onbrand:#fff;--bg:light-dark(#fff7f5,#1a1315);--card:light-dark(#fff,#271c1f);--ink:light-dark(#29161c,#f8eaee);--mute:light-dark(#7a5a63,#c6a8b0);--line:light-dark(#f2dde2,#3f2d32);--red:light-dark(#c42d55,#ff7b9c);--redbg:light-dark(#fde6ec,#3d1b25);--sun:#0f7c7c;--onsun:#fff;--hl:light-dark(#e2f4f3,#173232);--focus:light-dark(#0f7c7c,#5fd0cf)}
+:root[data-skin=lemon]{--brand:#f6c623;--onbrand:#1d1d1b;--bg:light-dark(#fff,#161613);--card:light-dark(#fbfaf5,#22221d);--ink:light-dark(#1d1d1b,#f4f2e8);--mute:light-dark(#6b6858,#b9b5a0);--line:light-dark(#ebe8db,#38372f);--red:light-dark(#b4410f,#ff9a5c);--redbg:light-dark(#fdeee2,#3a2616);--sun:#1d1d1b;--onsun:#f6c623;--hl:light-dark(#fff7d1,#33301a);--focus:light-dark(#1d1d1b,#f6c623)}
+:root[data-skin=news]{--brand:light-dark(#121212,#f2f0ea);--onbrand:light-dark(#fff,#121212);--bg:light-dark(#f7f5f0,#121212);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#121212,#f2f0ea);--mute:light-dark(#5f5f5f,#b0aea8);--line:light-dark(#e3e0d8,#333);--red:light-dark(#c8102e,#ff6b6b);--redbg:light-dark(#fbe9ec,#3a1a1e);--sun:#c8102e;--onsun:#fff;--hl:light-dark(#f3efe4,#262420);--focus:#c8102e}
+:root[data-skin=retro]{--brand:#d4181f;--onbrand:#fff;--bg:light-dark(#fdf1ec,#1d1414);--card:light-dark(#fff,#2a1d1d);--ink:light-dark(#1c1b17,#f8ece8);--mute:light-dark(#7a5f5a,#c9aaa4);--line:light-dark(#f3d9d0,#40302e);--red:light-dark(#d4181f,#ff7a7e);--redbg:light-dark(#fde3e3,#3d1c1d);--sun:#0079b3;--onsun:#fff;--hl:light-dark(#e3f4fc,#16303d);--focus:light-dark(#0079b3,#5cc6f2)}
+:root[data-skin=olive]{--brand:#4d6b2f;--onbrand:#fff;--bg:light-dark(#f6f3ea,#161812);--card:light-dark(#fffdf7,#22251c);--ink:light-dark(#22281c,#eef0e4);--mute:light-dark(#646b55,#b3b9a2);--line:light-dark(#e4e0cf,#363a2e);--red:light-dark(#b5541c,#f0945c);--redbg:light-dark(#f8e8dc,#3a2a1c);--sun:#e0a526;--onsun:#22281c;--hl:light-dark(#faf0d4,#2f2a18);--focus:#e0a526}
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Rubik,"Noto Sans Hebrew",Heebo,Arial,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 140px}
+.top{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--onbrand);padding:12px 16px}
+.top-in{max-width:608px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:50px}
+.top h1{margin:0;font-size:24px;line-height:1.15;font-weight:700;flex:1}
+.top .sub{display:block;font-size:14px;font-weight:400;opacity:.9}
+.tbtn{background:color-mix(in srgb,var(--onbrand) 16%,transparent);border:0;color:var(--onbrand);border-radius:14px;padding:9px 13px;min-height:46px;font-size:17px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.dirico:dir(rtl){transform:scaleX(-1)}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:10px 0 0}
+.banner{position:relative;margin:16px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:2/1;background:#736978}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:55% 45%;display:block}
+.banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(43,28,25,.55),transparent 45%)}
+.banner span{position:absolute;z-index:1;inset-inline-start:16px;bottom:12px;color:#fff;font-size:17px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.search{display:block;width:100%;margin:16px 0 4px;padding:14px 18px;font-size:18px;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+h2{font-size:20px;margin:24px 0 12px;font-weight:700}
+.srow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.st{border:0;border-radius:18px;padding:12px 6px;min-height:80px;font-weight:700;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--cb);color:var(--c)}
+.st small{font-weight:400;font-size:14px}
+.idea{--c:var(--idea);--cb:var(--ideabg)}.work{--c:var(--work);--cb:var(--workbg)}.done{--c:var(--done);--cb:var(--donebg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mt{margin-top:12px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:86px;text-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:19px;font-weight:500;line-height:1.25}
+.tile small{color:var(--mute);font-size:14px;font-weight:400}
+.tile.wide{grid-column:1/-1;min-height:62px;flex-direction:row;align-items:center}
+.tile.hl{border-color:var(--sun);background:var(--hl)}
+.empty-cats{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:16px}
+.empty-cats p{margin:0 0 12px}
+.fab{position:fixed;inset-inline:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%);z-index:4}
+.fab button,.bigbtn{display:block;width:100%;max-width:608px;margin:0 auto;background:var(--brand);color:var(--onbrand);border:0;border-radius:20px;min-height:60px;font-size:21px;font-weight:700;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 35%,transparent)}
+.bigbtn{margin-top:26px}
+.cards{display:grid;gap:12px;margin-top:14px}
+.card{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;text-align:start;width:100%}
+.card .thumb{width:84px;height:112px;flex:none;border-radius:12px}
+.grow{flex:1}
+.card b{display:block;font-size:18px;font-weight:500;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:14px;color:var(--mute);align-items:center}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:500;background:var(--cb);color:var(--c)}
+.badge.cat{background:var(--line);color:var(--ink)}
+.heart{color:var(--red);font-size:24px;flex:none;padding-inline:4px}
+.thumb{position:relative;overflow:hidden;background:var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:30px;text-align:center;line-height:1.1}
+.ph span{display:block;font-size:12px;font-weight:500;opacity:.9;margin-top:4px}
+.ph-ig{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af)}.ph-tt{background:#161616}.ph-fb{background:#1877f2}.ph-yt{background:#e62117}.ph-web{background:#7a5a63}
+.hero{width:min(100%,300px);aspect-ratio:9/16;max-height:46vh;border-radius:20px;margin:16px auto 0}
+.hero .ph{font-size:64px}.hero .ph span{font-size:17px}
+.title{font-size:28px;line-height:1.15;margin:18px 0 10px;text-wrap:balance}
+.watch{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--brand);color:var(--onbrand);text-decoration:none;border-radius:18px;min-height:60px;font-size:20px;font-weight:700;margin:16px 0 10px;padding:0 16px;text-align:center}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:54px;padding:10px 14px;font-size:17px;font-weight:500;text-align:center}
+.btn.on{border-color:var(--red);color:var(--red);background:var(--redbg)}
+.btn.danger{color:var(--red)}
+.full{grid-column:1/-1;width:100%}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.box p:first-child,.box h2:first-child{margin-top:0}
+.rtext{unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;font-size:var(--fs,18px);line-height:1.65;overflow-wrap:anywhere}
+.hint{color:var(--mute);font-size:15px;font-weight:400}
+.inp,textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card);font-size:17px;min-height:54px}
+input[dir=auto]:placeholder-shown,textarea[dir=auto]:placeholder-shown{direction:rtl}
+.url{text-align:left}.url:placeholder-shown{text-align:right}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+.lb{display:block;font-weight:700;font-size:18px;margin:22px 0 8px}
+.row{display:flex;gap:10px;align-items:stretch}
+.row .inp{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;min-height:48px;font-size:17px}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.chip.on.idea,.chip.on.work,.chip.on.done{background:var(--c);border-color:var(--c);color:var(--card)}
+.chip.add{border-style:dashed;color:var(--red)}
+.prev{display:flex;gap:14px;align-items:center;margin-top:12px}
+.prev .thumb{width:84px;height:112px;border-radius:12px;flex:none}
+.prev .btn{flex:1;display:grid;place-items:center}
+.ov{position:fixed;inset:0;background:rgba(20,10,12,.55);z-index:20;display:grid;place-items:center;padding:20px}
+.dlg{background:var(--card);border-radius:22px;padding:24px;max-width:420px;width:100%}
+.dlg p{font-size:19px;margin:0 0 20px}
+.shoot{position:fixed;inset:0;z-index:30;background:#111;color:#f5f5f5;overflow:auto;padding:16px 20px 60px}
+.shoot-in{max-width:760px;margin:0 auto}
+.shoot .btn{background:#222;border-color:#444;color:#f5f5f5}
+.shoot .rtext{--fs:30px;line-height:1.5}
+.shoot .bigbtn{width:auto;margin:0;padding:0 26px;min-height:54px;font-size:19px}
+.foot{text-align:center;margin:40px 0 0;font-size:19px;font-weight:500;color:var(--ink)}
+.toast{position:fixed;bottom:100px;inset-inline:0;margin-inline:auto;width:fit-content;background:#29161c;color:#fff;padding:13px 22px;border-radius:14px;font-size:17px;z-index:40;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.empty{text-align:center;padding:30px 10px;color:var(--mute)}
+.load{text-align:center;padding:60px 10px;color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--onsun);font-weight:700;display:grid;place-items:center}
+.skins{display:grid;gap:10px}
+.skin{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;text-align:start;min-height:60px}
+.skin.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.skin b{display:block;font-size:18px;font-weight:500}.skin small{color:var(--mute);font-size:14px}
+.sw{display:flex;flex:none}.sw i{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);margin-inline-start:-8px}.sw i:first-child{margin-inline-start:0}
+.skin .tick{margin-inline-start:auto;font-weight:700;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="wrap" id="app"><p class="load">טוענים את המעבדה...</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const LKEY='may-lab-v1';
+const ST={idea:'רעיון',work:'בעבודה',done:'פורסם'};
+const PLAT={ig:'אינסטגרם',tt:'טיקטוק',fb:'פייסבוק',yt:'יוטיוב',web:'קישור'};
+const SKINS=[
+ {id:'sunset',name:'שקיעה',desc:'הצבעים מהתמונה שלנו',c:['#5e4a66','#f6c08f','#fbf5f1']},
+ {id:'coral',name:'קורל',desc:'ורוד-קורל וטורקיז',c:['#c42d55','#0f7c7c','#fff7f5']},
+ {id:'lemon',name:'לימון',desc:'צהוב ושחור, בהיר ונקי',c:['#f6c623','#1d1d1b','#ffffff']},
+ {id:'news',name:'עיתון',desc:'שחור, לבן ונגיעה של אדום',c:['#121212','#c8102e','#f7f5f0']},
+ {id:'retro',name:'רטרו',desc:'אדום דובדבן ותכלת',c:['#d4181f','#0079b3','#fdf1ec']},
+ {id:'olive',name:'זית',desc:'ירוק זית וזעפרן',c:['#4d6b2f','#e0a526','#f6f3ea']}];
+const app=document.getElementById('app'),topEl=document.getElementById('top');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rtx=t=>esc(t).replace(/(\d)-(?=\d)/g,'$1‑');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const plural=n=>n===0?'אין עדיין':n===1?'השראה אחת':`${n} השראות`;
+const getSkin=()=>document.documentElement.dataset.skin||'sunset';
+function setSkin(id){const sk=SKINS.find(x=>x.id===id)||SKINS[0];if(sk.id==='sunset')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=sk.id;try{localStorage.setItem('may-lab-skin',sk.id)}catch(e){}}
+
+/* ---------- storage: claude db (private to the viewer) with localStorage fallback ---------- */
+let S={cats:[],items:[]},mode='loading',readOnly=false,db=null,assets=null,me=null,metaRef=null,itemsCol=null,dirty=false;
+const chains=new Map();
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const q=indexedDB.open('may-lab',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+ const tx=async(mode,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('img',mode);const r=fn(t.objectStore('img'));t.oncomplete=()=>res(r.result);t.onerror=()=>rej(t.error)})};
+ return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
+const localImgs=new Map();let idbOK=true;
+async function loadLocalImgs(){for(const r of S.items)if(r.img&&r.img.startsWith('l_')&&!localImgs.has(r.img)){try{const b=await idb.get(r.img);if(b)localImgs.set(r.img,URL.createObjectURL(b))}catch(e){idbOK=false;return}}}
+function queue(key,fn){const p=(chains.get(key)||Promise.resolve()).then(fn,fn);chains.set(key,p.catch(()=>{}));return p}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LKEY));if(d&&Array.isArray(d.items))S={cats:d.cats||[],items:d.items}}catch(e){}}
+function failWrite(e){if(e&&e.code==='invalid_argument'){readOnly=true;toast('אין הרשאה לשמור. צריך הרשאת עריכה לדף הזה.')}else if(e&&e.code==='quota_exceeded')toast('נגמר המקום. מוחקים כמה השראות ישנות ומנסים שוב.');else toast('השמירה לא הצליחה. נסו שוב.')}
+async function putItem(it){if(mode!=='db'){saveLocal();return}const body=JSON.parse(JSON.stringify(it));return queue(it.id,()=>itemsCol.doc(it.id).set(body)).catch(failWrite)}
+async function dropItem(id){if(mode!=='db'){saveLocal();return}return queue(id,()=>itemsCol.doc(id).delete()).catch(failWrite)}
+async function putMeta(){if(mode!=='db'){saveLocal();return}const body={cats:JSON.parse(JSON.stringify(S.cats))};return queue('_meta',()=>metaRef.set(body)).catch(failWrite)}
+const canPhoto=()=>mode==='db'?!!assets&&!readOnly:mode==='local'&&idbOK&&typeof indexedDB!=='undefined';
+const imgUrl=it=>!it.img?'':it.img.startsWith('l_')?(localImgs.get(it.img)||''):'/_blob/'+encodeURIComponent(it.img);
+
+async function boot(){
+ const cl=window.claude;let user=null;
+ try{if(cl&&cl.use){[db,user,assets]=await Promise.all([cl.use('db'),cl.use('user'),cl.use('assets')]);me=user?await user.id():null}}catch(e){db=null}
+ if(!db||!me){mode='local';loadLocal();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}await loadLocalImgs();render();
+  let sh='';try{const sp=new URLSearchParams(location.search);sh=findUrl(sp.get('url'))||findUrl(sp.get('text'))||findUrl(sp.get('title'));if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}
+  if(sh){const dup=S.items.find(r=>sameUrl(r.url,sh));if(dup){go('item',{id:dup.id});toast('הסרטון הזה כבר שמור')}else go('edit',{pre:{url:sh}})}
+  return}
+ mode='db';
+ const base=db.doc('data/users/'+me+'/lab');metaRef=base;itemsCol=base.collection('items');
+ let gotMeta=false,gotItems=false;const ready=()=>{if(gotMeta&&gotItems){clearTimeout(slow);if(cur().v==='home'&&app.querySelector('.load'))render()}};
+ const slow=setTimeout(()=>{if(!(gotMeta&&gotItems)){render();toast('החיבור איטי. הנתונים יופיעו בעוד רגע.')}},10000);
+ metaRef.onSnapshot(s=>{const d=s.exists?s.data():null;S.cats=d&&Array.isArray(d.cats)?d.cats.map(c=>({id:String(c.id),name:String(c.name)})):[];if(!gotMeta){gotMeta=true;ready()}else refresh()},e=>{gotMeta=true;ready()});
+ itemsCol.onSnapshot(s=>{S.items=s.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return{...x,id:d.id,cats:Array.isArray(x.cats)?x.cats.map(String):[]}});if(!gotItems){gotItems=true;ready()}else refresh()},e=>{gotItems=true;ready()});
+}
+function refresh(){const a=document.activeElement;if(cur().v==='edit'||ov||(a&&/INPUT|TEXTAREA/.test(a.tagName))){dirty=true;return}const y=scrollY;render();scrollTo(0,y)}
+
+/* ---------- helpers ---------- */
+function platOf(u){let h='';try{h=new URL(u).hostname}catch(e){}if(/instagram\./.test(h))return'ig';if(/tiktok\./.test(h))return'tt';if(/facebook\.|fb\.watch|fb\.com/.test(h))return'fb';if(/youtube\.|youtu\.be/.test(h))return'yt';return'web'}
+function cleanUrl(u){try{const x=new URL(u);[...x.searchParams.keys()].forEach(k=>{if(/^(utm_|igsh|igshid|si$|_r$|_t$|mibextid|rdid|share_url|sender_device|is_from_webapp|fbclid)/i.test(k))x.searchParams.delete(k)});x.hash='';let o=x.toString();if(!x.search)o=o.replace(/\?$/,'');return o}catch(e){return u}}
+const findUrl=s=>{const m=String(s||'').match(/https?:\/\/[^\s"'<>]+/);return m?cleanUrl(m[0].replace(/[.,!?)\]]+$/,'')):''};
+const sameUrl=(a,b)=>!!a&&cleanUrl(a)===cleanUrl(b);
+const byId=id=>S.items.find(r=>r.id===id);
+const catName=id=>(S.cats.find(c=>c.id===id)||{}).name;
+const sorted=l=>l.slice().sort((a,b)=>(b.created||0)-(a.created||0));
+const badge=k=>ST[k]?`<span class="badge ${k}">${ST[k]}</span>`:'';
+const ph=r=>{const p=PLAT[r.plat]?r.plat:'web';const l=(r.title||'?').trim().charAt(0)||'?';return `<div class="ph ph-${p}"><div>${esc(l)}<span>${PLAT[p]}</span></div></div>`};
+const thumb=(r,cls='thumb')=>`<div class="${cls}">${imgUrl(r)?`<img alt="" src="${esc(imgUrl(r))}">`:ph(r)}</div>`;
+const fab=()=>readOnly?'':`<div class="fab"><button data-act="add">+ השראה חדשה</button></div>`;
+const card=r=>`<button class="card" data-open="${esc(r.id)}">${thumb(r)}<div class="grow"><b><bdi>${esc(r.title||'השראה בלי שם')}</bdi></b><div class="meta">${badge(r.st)}<span>${PLAT[r.plat]||'קישור'}</span></div></div>${r.fav?'<span class="heart" aria-label="מועדף">♥</span>':''}</button>`;
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)}
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement){t.parentElement.innerHTML='<div class="ph ph-web"><div>?</div></div>'}},true);
+
+/* ---------- navigation (in-page stack, no browser history inside the frame) ---------- */
+let stack=[{v:'home'}];
+const cur=()=>stack[stack.length-1];
+function go(v,p={}){stack.push({v,...p});render(true)}
+function replace(v,p={}){stack[stack.length-1]={v,...p};render(true)}
+function back(){if(stack.length>1){stack.pop();render(true)}}
+let ov=null;
+function openOverlay(html,cls,onClose){closeOverlay();const d=document.createElement('div');d.className=cls;d.innerHTML=html;document.body.appendChild(d);ov={el:d,onClose};return d}
+function closeOverlay(){if(!ov)return false;const o=ov;ov=null;o.el.remove();o.onClose&&o.onClose();if(dirty){dirty=false;refresh()}return true}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!closeOverlay())back()});
+function ask(msg,ok,danger){return new Promise(res=>{const d=openOverlay(`<div class="dlg" role="dialog" aria-modal="true"><p>${esc(msg)}</p><div class="btns"><button class="btn ${danger?'danger':''}" data-a="ok">${esc(ok)}</button><button class="btn" data-a="no">ביטול</button></div></div>`,'ov',()=>res(false));
+ d.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){ov.onClose=null;closeOverlay();res(a.dataset.a==='ok')}else if(e.target===d)closeOverlay()})})}
+function header(title,sub,home){topEl.innerHTML=`<div class="top-in">${home?'':'<button class="tbtn" data-act="back"><svg class="dirico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>חזרה</button>'}<h1><bdi>${esc(title)}</bdi>${sub?`<span class="sub">${esc(sub)}</span>`:''}</h1>${home?'<button class="tbtn" data-act="settings">הגדרות</button>':''}</div>`}
+
+/* ---------- views ---------- */
+function newCatBox(id){return `<div class="row"><input class="inp" id="${id}" dir="auto" placeholder="למשל: מתכונים, אופנה, טרנדים"><button class="btn" data-act="${id}">יצירה</button></div>`}
+function vHome(){const n=S.items.length;header('המעבדה של מאי',n?plural(n)+' שמורות':'',true);
+ const cnt=f=>S.items.filter(f).length,favs=cnt(r=>r.fav),unc=cnt(r=>!r.cats.length);
+ let h=`<div class="banner" id="banner"><img src="photo.jpg" alt="רז ומאי בשקיעה במדבר"><span>כל סרטון מתחיל בהשראה</span></div><input class="search" id="q" type="search" dir="auto" placeholder="חיפוש: שם, רעיון, הערה..." value="${esc(cur().q||'')}" autocomplete="off" aria-label="חיפוש"><div id="qres"></div><div id="homebody">`;
+ if(!n)h+=`<div class="box" style="margin-top:16px"><h2>ברוכה הבאה למעבדה!</h2><p>כאן שומרים סרטונים שנותנים השראה, מסדרים אותם בקטגוריות שלך, ועוקבים מה כבר צולם ופורסם.</p><ol class="steps"><li><span>בסרטון באינסטגרם או בטיקטוק: שיתוף ← <b>העתקת קישור</b>.</span></li><li><span>חוזרים לכאן ולוחצים <b>+ השראה חדשה</b>.</span></li><li><span>נוגעים בתיבת הקישור ← <b>הדבקה</b>, ושומרים.</span></li></ol><p class="hint">טיפ: בספארי, שיתוף ← <b>הוספה למסך הבית</b>, והמעבדה תפתח כמו אפליקציה.</p></div>`;
+ h+=`<div class="srow">${Object.keys(ST).map(k=>`<button class="st ${k}" data-list="st:${k}">${ST[k]}<small>${plural(cnt(r=>r.st===k))}</small></button>`).join('')}</div><div class="grid mt">`;
+ if(favs)h+=`<button class="tile wide hl" data-list="fav:1"><span>♥ המועדפות שלי</span><small>${plural(favs)}</small></button>`;
+ if(unc&&S.cats.length)h+=`<button class="tile wide" data-list="uncat:1"><span>בלי קטגוריה</span><small>${plural(unc)}</small></button>`;
+ h+='</div><h2>הקטגוריות שלי</h2>';
+ h+=S.cats.length?`<div class="grid">${S.cats.map(c=>`<button class="tile" data-list="cat:${esc(c.id)}"><span><bdi>${esc(c.name)}</bdi></span><small>${plural(cnt(r=>r.cats.includes(c.id)))}</small></button>`).join('')}${n?`<button class="tile wide" data-list="all:1"><span>כל ההשראות</span><small>${plural(n)}</small></button>`:''}</div>`
+  :`<div class="empty-cats"><p>עוד אין קטגוריות. יוצרים את הראשונה:</p>${readOnly?'':newCatBox('homecat')}</div>${n?`<div class="grid mt"><button class="tile wide" data-list="all:1"><span>כל ההשראות</span><small>${plural(n)}</small></button></div>`:''}`;
+ if(mode==='local')h+='<p class="note">הכול נשמר בטלפון הזה. כדאי לשמור גיבוי מדי פעם (הגדרות ← גיבוי).</p>';
+ app.innerHTML=h+'</div>'+fab();searchRender()}
+function searchRender(){const res=document.getElementById('qres'),body=document.getElementById('homebody');if(!res)return;const q=(cur().q||'').trim().toLowerCase();const bn=document.getElementById('banner');if(bn)bn.hidden=!!q;if(!q){res.innerHTML='';body.hidden=false;return}body.hidden=true;
+ const l=sorted(S.items.filter(r=>[r.title,r.text,r.notes,...r.cats.map(catName)].join(' ').toLowerCase().includes(q)));
+ res.innerHTML=l.length?`<div class="cards">${l.map(card).join('')}</div>`:`<p class="empty">לא נמצא כלום עבור "<bdi>${esc(q)}</bdi>"</p>`}
+function vList(){const p=cur();let title='כל ההשראות';if(p.cat)title=catName(p.cat)||'קטגוריה';if(p.st)title=ST[p.st];if(p.fav)title='המועדפות שלי';if(p.uncat)title='בלי קטגוריה';
+ let l=S.items;if(p.cat)l=l.filter(r=>r.cats.includes(p.cat));if(p.st)l=l.filter(r=>r.st===p.st);if(p.fav)l=l.filter(r=>r.fav);if(p.uncat)l=l.filter(r=>!r.cats.length);if(p.f)l=l.filter(r=>r.st===p.f);l=sorted(l);
+ header(title,plural(l.length));let h='';
+ if(!p.st)h+=`<div class="chips" style="margin-top:16px">${[['','הכל'],...Object.entries(ST)].map(([k,n])=>`<button class="chip ${k} ${(p.f||'')===k?'on':''}" data-f="${k}">${n}</button>`).join('')}</div>`;
+ h+=l.length?`<div class="cards">${l.map(card).join('')}</div>`:'<p class="empty">אין כאן כלום עדיין.</p>';
+ app.innerHTML=h+fab()}
+function vItem(){const r=byId(cur().id);if(!r)return replace('home');header('השראה','');const cats=r.cats.map(catName).filter(Boolean);const ro=readOnly?'disabled':'';
+ let h=`${thumb(r,'thumb hero')}<h1 class="title"><bdi>${esc(r.title||'השראה בלי שם')}</bdi></h1><div class="meta">${badge(r.st)}${cats.map(c=>`<span class="badge cat"><bdi>${esc(c)}</bdi></span>`).join('')}</div>`;
+ if(/^https:\/\//.test(r.url||''))h+=`<a class="watch" href="${esc(r.url)}" target="_blank" rel="noopener">▶ ${r.plat==='web'||!PLAT[r.plat]?'פתיחת הקישור':'לצפייה ב'+PLAT[r.plat]}</a>`;
+ h+=`<div class="btns"><button class="btn ${r.fav?'on':''}" data-act="fav" ${ro}>${r.fav?'♥ במועדפות':'♡ למועדפות'}</button><button class="btn" data-act="shoot">מצב צילום</button></div>`;
+ h+=`<h2>מה יש בסרטון</h2><div class="box">${r.text?`<div class="rtext">${rtx(r.text)}</div>`:`<p class="hint">לא נכתב תיאור.</p>`}</div>`;
+ h+=`<h2>הרעיון שלי</h2><textarea id="notes" dir="auto" ${ro} placeholder="איך אני עושה את זה בסגנון שלי? פתיח, מוזיקה, טקסט על המסך...">${esc(r.notes||'')}</textarea><div class="hint" id="nst" style="min-height:22px;margin-top:6px"></div>`;
+ if(!readOnly)h+='<div class="btns" style="margin-top:20px"><button class="btn" data-act="edit">עריכה</button><button class="btn danger" data-act="del">מחיקה</button></div>';
+ app.innerHTML=h}
+let draft=null;
+function vEdit(){const p=cur();
+ if(!p.draft){const r=p.id&&byId(p.id),pre=p.pre||{};p.draft=r?{...r,cats:[...r.cats]}:{id:'',url:pre.url||'',title:'',text:'',st:pre.st||'idea',cats:pre.cat?[pre.cat]:[],img:'',notes:'',fav:false}}
+ draft=p.draft;header(p.id?'עריכה':'השראה חדשה','');
+ app.innerHTML=`<label class="lb" for="durl">קישור לסרטון</label><input class="inp url" id="durl" type="url" inputmode="url" dir="ltr" placeholder="נוגעים כאן ובוחרים ״הדבקה״" value="${esc(draft.url)}">
+ ${canPhoto()?`<div class="prev"><div class="thumb" id="dprev"></div><label class="btn">${draft.img?'החלפת תמונה':'צילום מסך מהסרטון'}<input type="file" accept="image/*" id="dimg" hidden></label></div>`:''}
+ <label class="lb" for="dtitle">שם</label><input class="inp" id="dtitle" dir="auto" value="${esc(draft.title)}" placeholder="למשל: מעבר בגדים על הביט">
+ <div class="lb">סטטוס</div><div class="chips">${Object.entries(ST).map(([k,n])=>`<button class="chip ${k} ${draft.st===k?'on':''}" data-st="${k}">${n}</button>`).join('')}</div>
+ <div class="lb">קטגוריות <span class="hint">(אפשר לבחור כמה)</span></div><div class="chips" id="dcats"></div>
+ <label class="lb" for="dtext">מה יש בסרטון</label><textarea id="dtext" dir="auto" rows="4" placeholder="תיאור קצר, הכיתוב, מה תפס אותי">${esc(draft.text)}</textarea>
+ <label class="lb" for="dnotes">הרעיון שלי</label><textarea id="dnotes" dir="auto" rows="5" placeholder="איך אני עושה את זה בסגנון שלי?">${esc(draft.notes)}</textarea>
+ <button class="bigbtn" data-act="save">שמירה</button><button class="btn full" style="margin-top:10px" data-act="back">ביטול</button>`;
+ catChips();prevRender();if(!p.id&&!p.focused){p.focused=true;const u=document.getElementById('durl');try{u.focus({preventScroll:true})}catch(e){}}}
+function catChips(){const el=document.getElementById('dcats');if(!el)return;
+ el.innerHTML=S.cats.map(c=>`<button class="chip ${draft.cats.includes(c.id)?'on':''}" data-cat="${esc(c.id)}"><bdi>${esc(c.name)}</bdi></button>`).join('')+(draft.adding||!S.cats.length?`<div style="width:100%">${newCatBox('newcat')}</div>`:'<button class="chip add" data-act="newcatopen">+ קטגוריה חדשה</button>');
+ if(draft.adding)document.getElementById('newcat').focus()}
+function prevRender(){const el=document.getElementById('dprev');if(!el)return;el.innerHTML=imgUrl(draft)?`<img alt="" src="${esc(imgUrl(draft))}">`:ph({...draft,plat:platOf(draft.url)})}
+async function saveDraft(){const d=draft;d.url=findUrl(d.url)||(d.url||'').trim();d.title=(d.title||'').trim();if(!d.url&&!d.title){toast('צריך קישור או שם');return}
+ const isNew=!d.id;if(isNew&&d.url){const dup=S.items.find(x=>sameUrl(x.url,d.url));if(dup&&!await ask('הסרטון הזה כבר שמור. לשמור אותו שוב?','כן, לשמור',false)){replace('item',{id:dup.id});return}}
+ const r=isNew?{id:uid(),created:Date.now(),fav:false}:{...byId(d.id)};if(!r.id)return;
+ Object.assign(r,{url:d.url,plat:platOf(d.url),title:d.title||'השראה בלי שם',text:(d.text||'').trim(),notes:(d.notes||'').trim(),st:d.st||'',img:d.img||'',cats:d.cats.filter(id=>S.cats.some(c=>c.id===id))});
+ const i=S.items.findIndex(x=>x.id===r.id);if(i<0)S.items.push(r);else S.items[i]=r;
+ replace('item',{id:r.id});await putItem(r);if(!readOnly)toast('נשמר')}
+function addCat(n){const ex=S.cats.find(c=>c.name===n);if(ex)return ex;const c={id:uid(),name:n};S.cats.push(c);putMeta();return c}
+function shoot(r){const txt=r.notes||r.text;if(!txt){toast('עוד לא נכתב רעיון לסרטון');return}let fs=30,wake=null;
+ const d=openOverlay(`<div class="shoot-in"><div class="row" style="justify-content:space-between"><div class="row"><button class="btn" data-z="-1">הקטנה</button><button class="btn" data-z="1">הגדלה</button></div><button class="bigbtn" data-x>סגירה</button></div><h1 class="title"><bdi>${esc(r.title)}</bdi></h1><div class="rtext">${rtx(txt)}</div></div>`,'shoot',()=>{try{wake&&wake.release()}catch(e){}});
+ d.addEventListener('click',e=>{if(e.target.closest('[data-x]'))return closeOverlay();const z=e.target.closest('[data-z]');if(z){fs=Math.max(20,Math.min(56,fs+4*z.dataset.z));d.querySelector('.rtext').style.setProperty('--fs',fs+'px')}});
+ try{navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})}catch(e){}}
+function vSettings(){header('הגדרות','');
+ app.innerHTML=`<h2>צבעים</h2><div class="skins">${SKINS.map(k=>`<button class="skin ${getSkin()===k.id?'on':''}" data-skin="${k.id}"><span class="sw">${k.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span><b>${k.name}</b><small>${k.desc}</small></span>${getSkin()===k.id?'<span class="tick">✓ נבחר</span>':''}</button>`).join('')}</div>
+ <h2>הקטגוריות שלי</h2><div class="box" id="catlist"></div>
+ ${readOnly?'':`<h2>הרבה קישורים בבת אחת</h2><div class="box"><p class="hint">מדביקים רשימת קישורים (למשל מהשמורים באינסטגרם או מוואטסאפ). כל קישור הופך להשראה עם סטטוס "רעיון".</p><textarea id="bulk" dir="auto" placeholder="https://..."></textarea><button class="btn full" style="margin-top:10px" data-act="bulk">הוספת הקישורים</button><div class="hint" id="bst" style="margin-top:8px"></div></div>`}
+ <h2>${mode==='local'?'גיבוי':'איפה זה נשמר'}</h2><div class="box"><p class="hint">${mode==='db'?'הכול נשמר בחשבון Claude שלך ופרטי רק לך. אפשר לפתוח את הדף מכל מכשיר שמחובר לאותו חשבון.':'הכול נשמר בטלפון הזה בלבד, לא בשום שרת. כדאי פעם בחודש לשמור גיבוי ולשלוח אותו לעצמך.'}</p>${mode==='local'?'<div class="btns"><button class="btn" data-act="export">שמירת גיבוי</button><label class="btn" style="display:grid;place-items:center">שחזור מגיבוי<input type="file" id="restore" accept=".txt,.json,text/plain,application/json" hidden></label></div>':''}</div>`;
+ catList()}
+function catList(){const el=document.getElementById('catlist');if(!el)return;el.innerHTML=(S.cats.length?S.cats.map(c=>`<div class="row" style="margin-bottom:10px"><input class="inp" dir="auto" data-rename="${esc(c.id)}" value="${esc(c.name)}" aria-label="שם קטגוריה" ${readOnly?'disabled':''}>${readOnly?'':`<button class="btn danger" data-delcat="${esc(c.id)}">מחיקה</button>`}</div>`).join(''):'<p class="hint">עוד אין קטגוריות.</p>')+(readOnly?'':newCatBox('setcat'))}
+async function bulk(){const ta=document.getElementById('bulk');const urls=[...new Set((ta.value.match(/https?:\/\/[^\s"'<>]+/g)||[]).map(u=>findUrl(u)))].filter(u=>u&&!S.items.some(r=>sameUrl(r.url,u)));const st=document.getElementById('bst');
+ if(!urls.length){st.textContent='לא נמצאו קישורים חדשים';return}ta.value='';let i=0;
+ for(const u of urls){i++;const r={id:uid(),created:Date.now()+i,url:u,plat:platOf(u),title:'השראה מ'+PLAT[platOf(u)],text:'',notes:'',st:'idea',img:'',cats:[],fav:false};S.items.push(r);st.textContent=`מוסיפים ${i} מתוך ${urls.length}...`;await putItem(r);if(readOnly)break}
+ st.textContent=readOnly?'':`נוספו ${plural(urls.length)}.`}
+
+function render(top){({home:vHome,list:vList,item:vItem,edit:vEdit,settings:vSettings}[cur().v]||vHome)();app.insertAdjacentHTML('beforeend','<footer class="foot">אני אוהב אותך, רז ❤️</footer>');if(top)scrollTo(0,0)}
+
+/* ---------- events ---------- */
+let nt;
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||(ov&&ov.el.contains(t))||t.disabled)return;const ds=t.dataset;
+ if(ds.skin){setSkin(ds.skin);render();toast('הצבעים עודכנו');return}
+ if(ds.open)return go('item',{id:ds.open});
+ if(ds.list){const i=ds.list.indexOf(':');return go('list',{[ds.list.slice(0,i)]:ds.list.slice(i+1)})}
+ if(ds.f!==undefined){cur().f=ds.f;return render()}
+ if(ds.st){draft.st=draft.st===ds.st?'':ds.st;t.parentElement.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',b.dataset.st===draft.st));return}
+ if(ds.cat){const id=ds.cat;draft.cats=draft.cats.includes(id)?draft.cats.filter(x=>x!==id):[...draft.cats,id];t.classList.toggle('on');return}
+ if(ds.delcat){const c=S.cats.find(x=>x.id===ds.delcat);if(c&&await ask(`למחוק את הקטגוריה "⁨${c.name}⁩"? ההשראות עצמן יישארו.`,'כן, למחוק',true)){S.cats=S.cats.filter(x=>x!==c);await putMeta();for(const r of S.items.filter(r=>r.cats.includes(c.id))){r.cats=r.cats.filter(x=>x!==c.id);await putItem(r)}catList();toast('הקטגוריה נמחקה')}return}
+ const r=cur().v==='item'?byId(cur().id):null;
+ switch(ds.act){
+  case 'back':return back();
+  case 'settings':return go('settings');
+  case 'add':{const p=cur();return go('edit',{pre:{cat:p.cat,st:p.st}})}
+  case 'fav':if(r){r.fav=!r.fav;render();putItem(r)}return;
+  case 'shoot':return r&&shoot(r);
+  case 'edit':return r&&go('edit',{id:r.id});
+  case 'del':if(r&&await ask('למחוק את ההשראה? אי אפשר לבטל.','כן, למחוק',true)){S.items=S.items.filter(x=>x.id!==r.id);const img=r.img;back();await dropItem(r.id);if(img&&img.startsWith('l_')){try{await idb.del(img)}catch(err){}}else if(img&&assets){try{await assets.delete(img)}catch(err){}}toast('נמחק')}return;
+  case 'newcatopen':draft.adding=true;return catChips();
+  case 'newcat':{const n=document.getElementById('newcat').value.trim();draft.adding=false;if(n){const c=addCat(n);if(!draft.cats.includes(c.id))draft.cats.push(c.id)}return catChips()}
+  case 'homecat':{const n=document.getElementById('homecat').value.trim();if(n){addCat(n);render();toast('הקטגוריה נוצרה')}return}
+  case 'setcat':{const n=document.getElementById('setcat').value.trim();if(n){addCat(n);catList();toast('הקטגוריה נוספה')}return}
+  case 'save':return saveDraft();
+  case 'bulk':return bulk();
+  case 'export':return exportAll();
+ }});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){cur().q=t.value;searchRender()}
+ else if(t.id==='durl')draft.url=t.value;
+ else if(t.id==='dtitle')draft.title=t.value;
+ else if(t.id==='dtext')draft.text=t.value;
+ else if(t.id==='dnotes')draft.notes=t.value;
+ else if(t.id==='notes'){const r=byId(cur().id);if(r){r.notes=t.value;clearTimeout(nt);const s=document.getElementById('nst');if(s)s.textContent='';nt=setTimeout(async()=>{await putItem({...r});const s2=document.getElementById('nst');if(s2&&!readOnly)s2.textContent='נשמר ✓'},800)}}});
+document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(dirty&&cur().v!=='edit'&&!ov&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){dirty=false;refresh()}},0)});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='durl'){draft.url=t.value.trim();const u=findUrl(draft.url);if(u){draft.url=u;t.value=u}prevRender()}
+ else if(t.id==='dimg'&&t.files[0]){const f=t.files[0];try{const b=await shrink(f);if(mode==='db'){if(!assets)return;toast('מעלים תמונה...');const a=await assets.upload(b);draft.img=a.id}else{const id='l_'+uid();await idb.set(id,b);localImgs.set(id,URL.createObjectURL(b));draft.img=id}prevRender();toast('התמונה נוספה')}catch(err){toast('הוספת התמונה לא הצליחה')}}
+ else if(t.id==='restore'&&t.files[0])restore(t.files[0]);
+ else if(t.dataset.rename){const c=S.cats.find(x=>x.id===t.dataset.rename),n=t.value.trim();if(c&&n&&n!==c.name){c.name=n;await putMeta();toast('השם עודכן')}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['newcat','homecat','setcat'].includes(e.target.id)){e.preventDefault();const b=document.querySelector(`[data-act=${e.target.id}]`);b&&b.click()}});
+const toDataURL=b=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)});
+function dataToBlob(u){const [h,b]=u.split(',');const mime=(h.match(/:(.*?);/)||[])[1]||'image/jpeg';const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:mime})}
+async function exportAll(){const images={};for(const r of S.items)if(r.img&&r.img.startsWith('l_')){try{const b=await idb.get(r.img);if(b)images[r.img]=await toDataURL(b)}catch(e){}}
+ const blob=new Blob([JSON.stringify({app:'may-lab',v:1,date:new Date().toISOString(),cats:S.cats,items:S.items,images})],{type:'text/plain'});
+ const name=`גיבוי-המעבדה-${new Date().toISOString().slice(0,10)}.txt`;const file=new File([blob],name,{type:'text/plain'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'גיבוי המעבדה'});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('קובץ הגיבוי נשמר')}
+async function restore(f){try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.items)||!Array.isArray(d.cats))throw 0;
+ if(!await ask(`לשחזר ${plural(d.items.length)} מהגיבוי? זה יחליף את מה שיש עכשיו.`,'כן, לשחזר',true))return;
+ for(const [id,u] of Object.entries(d.images||{})){try{await idb.set(id,dataToBlob(u))}catch(e){}}S={cats:d.cats,items:d.items};localImgs.clear();await loadLocalImgs();saveLocal();toast('הגיבוי שוחזר');stack=[{v:'home'}];render(true)}catch(e){toast('הקובץ לא נראה כמו גיבוי של המעבדה')}}
+async function shrink(blob,max=720){try{const bmp=await createImageBitmap(blob);const s=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',.82))}catch(e){return blob}}
+
+setSkin(getSkin());
+boot();
+try{if('serviceWorker' in navigator&&!window.claude&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
